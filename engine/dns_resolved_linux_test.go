@@ -22,7 +22,7 @@ func TestResolvedDNSArguments(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(addresses) != 1 || addresses[0].Family != unix.AF_INET || !reflect.DeepEqual(addresses[0].Address, []byte{198, 19, 128, 2}) {
+	if len(addresses) != 1 || addresses[0].Family != unix.AF_INET || !reflect.DeepEqual(addresses[0].Address, []byte{100, 126, 128, 2}) {
 		t.Fatalf("addresses: %+v", addresses)
 	}
 	if len(domains) != 2 || domains[0].Name != "example.invalid" || !domains[0].RouteOnly || domains[1].Name != "internal.invalid" {
@@ -226,7 +226,7 @@ func TestResolvedPrivateBus(t *testing.T) {
 		t.Fatal(err)
 	}
 	service.mu.Lock()
-	valid := !service.defaultRoute && len(service.addresses) == 1 && reflect.DeepEqual(service.addresses[0].Address, []byte{198, 19, 128, 2}) && len(service.domains) == 1 && service.domains[0].RouteOnly
+	valid := !service.defaultRoute && len(service.addresses) == 1 && reflect.DeepEqual(service.addresses[0].Address, []byte{100, 126, 128, 2}) && len(service.domains) == 1 && service.domains[0].RouteOnly
 	service.failDomains = true
 	service.mu.Unlock()
 	if !valid {
@@ -269,7 +269,7 @@ func TestResolvedPrivateBusCancellationWaitsForServiceReply(t *testing.T) {
 	defer cancel()
 	result := make(chan error, 1)
 	go func() {
-		result <- client.Call(ctx, "SetLinkDNS", int32(7), []resolvedAddress{{Family: unix.AF_INET, Address: []byte{198, 19, 128, 2}}})
+		result <- client.Call(ctx, "SetLinkDNS", int32(7), []resolvedAddress{{Family: unix.AF_INET, Address: []byte{100, 126, 128, 2}}})
 	}()
 	select {
 	case <-service.entered:
