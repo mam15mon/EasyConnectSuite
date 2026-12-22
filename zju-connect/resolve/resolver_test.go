@@ -19,7 +19,7 @@ var domainResourceMatchSink bool
 func TestFakeIPPoolStaysInDedicatedUpper19819Range(t *testing.T) {
 	resolver := NewResolver(nil, "", "", 30, nil, nil, false)
 	defer resolver.Close()
-	pool := netip.MustParsePrefix("198.19.192.0/18")
+	pool := netip.MustParsePrefix("100.126.192.0/18")
 	for i := 0; i < 16382; i++ {
 		ip := resolver.IPPool.GenerateIP(fmt.Sprintf("host-%d.internal", i), nil)
 		address, ok := netip.AddrFromSlice(ip.To4())

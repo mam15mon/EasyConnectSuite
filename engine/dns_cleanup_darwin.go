@@ -57,7 +57,7 @@ func darwinResolverOwner(data []byte) (int, bool, error) {
 		return 0, true, errors.New("invalid owned resolver server")
 	}
 	server, err := netip.ParseAddr(strings.TrimPrefix(lines[0], "nameserver "))
-	if err != nil || !server.Is4() || !netip.MustParsePrefix("198.19.128.0/24").Contains(server) || server.As4()[3]%4 != 2 {
+	if err != nil || !server.Is4() || !netip.MustParsePrefix("100.126.128.0/24").Contains(server) || server.As4()[3]%4 != 2 {
 		return 0, true, errors.New("invalid owned resolver server")
 	}
 	return pid, true, nil

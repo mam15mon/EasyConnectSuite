@@ -86,7 +86,7 @@ func TestDarwinUTUNCrashEvidence(t *testing.T) {
 	}
 	path := "/etc/resolver/ecs-crash-test.invalid"
 	t.Cleanup(func() {
-		if data, err := os.ReadFile(path); err == nil && strings.Contains(string(data), "nameserver 198.19.128.250") {
+		if data, err := os.ReadFile(path); err == nil && strings.Contains(string(data), "nameserver 100.126.128.250") {
 			_ = os.Remove(path)
 		}
 	})
@@ -300,7 +300,7 @@ func TestDarwinUTUNSystemLifecycle(t *testing.T) {
 	}
 	found := false
 	for _, address := range addresses {
-		if prefix, err := netip.ParsePrefix(address.String()); err == nil && prefix.Addr() == netip.MustParseAddr("198.19.128.249") {
+		if prefix, err := netip.ParsePrefix(address.String()); err == nil && prefix.Addr() == netip.MustParseAddr("100.126.128.249") {
 			found = true
 		}
 	}

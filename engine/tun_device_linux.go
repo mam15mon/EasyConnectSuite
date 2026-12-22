@@ -146,7 +146,7 @@ func configureLinuxTUN(ctx context.Context, file *os.File, name string, spec TUN
 		return
 	}
 	op.Step("set_address")
-	address := netip.MustParsePrefix(fmt.Sprintf("198.19.128.%d/30", spec.Slot*4+1))
+	address := netip.MustParsePrefix(fmt.Sprintf("100.126.128.%d/30", spec.Slot*4+1))
 	var addr *netlink.Addr
 	addr, err = netlink.ParseAddr(address.String())
 	if err != nil {

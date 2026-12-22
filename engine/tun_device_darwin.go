@@ -34,7 +34,7 @@ func createDarwinTUN(ctx context.Context, spec TUNSpec) (device tun.Tun, name st
 		outcome = "failed"
 		return
 	}
-	address := netip.MustParsePrefix(fmt.Sprintf("198.19.128.%d/30", spec.Slot*4+1))
+	address := netip.MustParsePrefix(fmt.Sprintf("100.126.128.%d/30", spec.Slot*4+1))
 	operation.Step("create_utun")
 	device, err = tun.New(tun.Options{Name: name, MTU: 1400, Inet4Address: []netip.Prefix{address}, AutoRoute: false})
 	if err != nil {

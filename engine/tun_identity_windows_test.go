@@ -14,7 +14,7 @@ import (
 
 func TestTUNSlotsAreDistinctAndInsideReservedRange(t *testing.T) {
 	seen := map[string]bool{}
-	reserved := netip.MustParsePrefix("198.19.128.0/24")
+	reserved := netip.MustParsePrefix("100.126.128.0/24")
 	for i := 0; i < 64; i++ {
 		name, prefix, dns, tag, err := tunIdentity(i)
 		if err != nil {

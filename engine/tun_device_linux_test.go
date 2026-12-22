@@ -91,7 +91,7 @@ func TestLinuxTUNConfiguredPacket(t *testing.T) {
 	if err != nil || iface.Index != index || iface.Flags&net.FlagUp == 0 || iface.MTU != 1400 {
 		t.Fatalf("interface: %+v %v", iface, err)
 	}
-	_, network, _ := net.ParseCIDR("198.19.128.0/30")
+	_, network, _ := net.ParseCIDR("100.126.128.0/30")
 	routes, err := netlink.RouteListFiltered(netlink.FAMILY_V4, &netlink.Route{Dst: network, Table: unix.RT_TABLE_MAIN}, netlink.RT_FILTER_DST|netlink.RT_FILTER_TABLE)
 	if err != nil || len(routes) != 0 {
 		t.Fatalf("unexpected automatic route: %+v %v", routes, err)
@@ -100,7 +100,7 @@ func TestLinuxTUNConfiguredPacket(t *testing.T) {
 	if _, err = r.Apply([]string{"198.18.44.0/24"}, nil); err != nil {
 		t.Fatal(err)
 	}
-	conn, err := net.DialUDP("udp4", &net.UDPAddr{IP: net.ParseIP("198.19.128.1")}, &net.UDPAddr{IP: net.ParseIP("198.18.44.2"), Port: 12345})
+	conn, err := net.DialUDP("udp4", &net.UDPAddr{IP: net.ParseIP("100.126.128.1")}, &net.UDPAddr{IP: net.ParseIP("198.18.44.2"), Port: 12345})
 	if err != nil {
 		t.Fatal(err)
 	}

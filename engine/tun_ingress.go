@@ -23,7 +23,7 @@ import (
 	"time"
 )
 
-const tunDNS = "198.19.128.2"
+const tunDNS = "100.126.128.2"
 
 // TUNCleanupError identifies failed cleanup after an attachment operation.
 type TUNCleanupError struct{ Err error }

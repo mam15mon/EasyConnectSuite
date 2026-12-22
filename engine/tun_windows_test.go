@@ -20,9 +20,9 @@ import (
 )
 
 func TestTUNVirtualAddressesStayInUpperHalfAndOutsideFakeIPPool(t *testing.T) {
-	upper := netip.MustParsePrefix("198.19.128.0/17")
-	clash := netip.MustParsePrefix("198.19.0.0/17")
-	atrust := netip.MustParsePrefix("198.18.0.0/16")
+	upper := netip.MustParsePrefix("100.126.128.0/17")
+	clash := netip.MustParsePrefix("100.127.0.0/16")
+	atrust := netip.MustParsePrefix("198.18.0.0/15")
 	prefix := netip.MustParsePrefix(tunPrefix)
 	dnsAddress := netip.MustParseAddr(tunDNS)
 	if prefix.Bits() != 30 || !prefix.Contains(dnsAddress) {
@@ -35,7 +35,7 @@ func TestTUNVirtualAddressesStayInUpperHalfAndOutsideFakeIPPool(t *testing.T) {
 	}
 	resolver := resolve.NewResolver(&recordingVPNStack{}, "", "", 30, nil, nil, false)
 	defer resolver.Close()
-	pool := netip.MustParsePrefix("198.19.192.0/18")
+	pool := netip.MustParsePrefix("100.126.192.0/18")
 	for i := 0; i < 16382; i++ {
 		ip := resolver.IPPool.GenerateIP("host-"+strconv.Itoa(i)+".internal", nil)
 		address, ok := netip.AddrFromSlice(ip.To4())

@@ -142,7 +142,7 @@ func TestTUNSystemUACAndTwoAttachments(t *testing.T) {
 	}
 	query := new(dns.Msg)
 	query.SetQuestion("app.tun61.example.", dns.TypeA)
-	answer, _, err := (&dns.Client{Timeout: 5 * time.Second}).Exchange(query, "198.19.128.246:53")
+	answer, _, err := (&dns.Client{Timeout: 5 * time.Second}).Exchange(query, "100.126.128.246:53")
 	if err != nil || len(answer.Answer) != 1 {
 		t.Fatalf("TUN DNS %v %v", answer, err)
 	}

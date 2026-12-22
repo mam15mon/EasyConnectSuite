@@ -28,8 +28,8 @@ func StartDarwinTUNIngress(ctx context.Context, spec TUNSpec, service TUNBackend
 		outcome = "failed"
 		return
 	}
-	obj.prefix = fmt.Sprintf("198.19.128.%d/30", spec.Slot*4+1)
-	obj.dns = fmt.Sprintf("198.19.128.%d", spec.Slot*4+2)
+	obj.prefix = fmt.Sprintf("100.126.128.%d/30", spec.Slot*4+1)
+	obj.dns = fmt.Sprintf("100.126.128.%d", spec.Slot*4+2)
 	backend := &darwinRoutes{name: obj.name, ref: spec, dns: obj.dns}
 	obj.backend = backend
 	obj.routes = newRouteManager(backend)

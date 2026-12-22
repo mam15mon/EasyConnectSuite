@@ -13,7 +13,7 @@ func tunIdentity(slot int) (name, prefix, dns, tag string, err error) {
 	if slot == 0 {
 		return tunName, tunPrefix, tunDNS, nrptTag, nil
 	}
-	return fmt.Sprintf("%s #%d", tunName, slot), fmt.Sprintf("198.19.128.%d/30", slot*4+1), fmt.Sprintf("198.19.128.%d", slot*4+2), fmt.Sprintf("%s #%d", nrptTag, slot), nil
+	return fmt.Sprintf("%s #%d", tunName, slot), fmt.Sprintf("100.126.128.%d/30", slot*4+1), fmt.Sprintf("100.126.128.%d", slot*4+2), fmt.Sprintf("%s #%d", nrptTag, slot), nil
 }
 func (t *tunIngress) dnsAddress() string {
 	if t.dns == "" {

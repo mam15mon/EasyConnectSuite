@@ -75,7 +75,7 @@ func TestLinuxTUNIngressTCPUDP(t *testing.T) {
 	}
 	defer ingress.Close()
 	// DNS uses a separate address; TCP NAT must retain its own return route.
-	_, peer, _ := net.ParseCIDR("198.19.128.2/32")
+	_, peer, _ := net.ParseCIDR("100.126.128.2/32")
 	peerRoutes, err := netlink.RouteListFiltered(netlink.FAMILY_V4, &netlink.Route{Dst: peer, Table: unix.RT_TABLE_MAIN}, netlink.RT_FILTER_DST|netlink.RT_FILTER_TABLE)
 	if err != nil || len(peerRoutes) != 1 || peerRoutes[0].LinkIndex != ingress.backend.(*linuxRoutes).index {
 		t.Fatalf("system TCP peer route missing or not owned: %+v %v", peerRoutes, err)
@@ -307,7 +307,7 @@ func TestLinuxFailedAttachRetainsClaimsWhenCleanupFails(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	failure := errors.New("synthetic DNS failure")
 	backend := &failingDNSClaimBackend{fakeRoutes: &fakeRoutes{present: map[string]bool{}}, failure: failure}
-	ingress := &tunIngress{ctx: ctx, cancel: cancel, dns: "198.19.128.2", backend: backend, routes: newRouteManager(backend)}
+	ingress := &tunIngress{ctx: ctx, cancel: cancel, dns: "100.126.128.2", backend: backend, routes: newRouteManager(backend)}
 	defer func() { tunPolicies.Lock(); delete(tunPolicies.claims, ingress); tunPolicies.Unlock() }()
 	spec := linuxTestSpec()
 	spec.Prefixes = []string{"192.0.2.0/24"}
@@ -331,7 +331,7 @@ func TestLinuxFailedAttachReleasesClaimsAfterSuccessfulCleanup(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	failure := errors.New("synthetic DNS failure")
 	backend := &failingDNSClaimBackend{fakeRoutes: &fakeRoutes{present: map[string]bool{}}, failure: failure}
-	ingress := &tunIngress{ctx: ctx, cancel: cancel, dns: "198.19.128.2", backend: backend, routes: newRouteManager(backend)}
+	ingress := &tunIngress{ctx: ctx, cancel: cancel, dns: "100.126.128.2", backend: backend, routes: newRouteManager(backend)}
 	spec := linuxTestSpec()
 	spec.Prefixes = []string{"192.0.2.0/24"}
 	if err := ingress.UpdateSpec(context.Background(), spec); !errors.Is(err, failure) {

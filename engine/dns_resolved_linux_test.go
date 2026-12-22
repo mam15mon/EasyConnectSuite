@@ -18,7 +18,7 @@ import (
 )
 
 func TestResolvedDNSArguments(t *testing.T) {
-	addresses, domains, err := resolvedDNSArguments("198.19.128.2", []string{".EXAMPLE.invalid", "example.invalid", "internal.invalid"})
+	addresses, domains, err := resolvedDNSArguments("100.126.128.2", []string{".EXAMPLE.invalid", "example.invalid", "internal.invalid"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -35,7 +35,7 @@ func TestResolvedDNSArguments(t *testing.T) {
 		t.Fatalf("domain D-Bus signature %q", got)
 	}
 	for _, names := range [][]string{{"."}, {"bad..example"}, {"example/invalid"}} {
-		if _, _, err := resolvedDNSArguments("198.19.128.2", names); err == nil {
+		if _, _, err := resolvedDNSArguments("100.126.128.2", names); err == nil {
 			t.Fatalf("invalid names accepted: %v", names)
 		}
 	}
@@ -56,14 +56,14 @@ func TestResolvedLinkDNSOrderAndFailure(t *testing.T) {
 		}
 		return nil
 	}
-	if err := resolvedLinkDNS(context.Background(), call, 7, "198.19.128.2", []string{"example.invalid"}); !errors.Is(err, stop) {
+	if err := resolvedLinkDNS(context.Background(), call, 7, "100.126.128.2", []string{"example.invalid"}); !errors.Is(err, stop) {
 		t.Fatalf("lost error: %v", err)
 	}
 	if !reflect.DeepEqual(calls, []string{"SetLinkDefaultRoute", "SetLinkDNS", "SetLinkDomains"}) {
 		t.Fatalf("calls: %v", calls)
 	}
 	calls = nil
-	if err := resolvedLinkDNS(context.Background(), call, 0, "198.19.128.2", nil); err == nil || len(calls) != 0 {
+	if err := resolvedLinkDNS(context.Background(), call, 0, "100.126.128.2", nil); err == nil || len(calls) != 0 {
 		t.Fatal("invalid index reached D-Bus")
 	}
 }
@@ -72,7 +72,7 @@ func TestResolvedDNSOwnerConfirmedFailureAndIdentity(t *testing.T) {
 	fail := errors.New("confirmed domain rejection")
 	var methods []string
 	verify := func() error { return nil }
-	owner := &resolvedDNSOwner{index: 7, server: "198.19.128.2", verify: func() error { return verify() }, call: func(_ context.Context, method string, _ ...any) error {
+	owner := &resolvedDNSOwner{index: 7, server: "100.126.128.2", verify: func() error { return verify() }, call: func(_ context.Context, method string, _ ...any) error {
 		methods = append(methods, method)
 		if method == "SetLinkDomains" {
 			return fail
@@ -99,7 +99,7 @@ func TestResolvedDNSOwnerRetainsUnknownOutcome(t *testing.T) {
 	for _, method := range []string{"SetLinkDefaultRoute", "SetLinkDNS", "SetLinkDomains"} {
 		t.Run(method, func(t *testing.T) {
 			var calls []string
-			owner := &resolvedDNSOwner{index: 7, server: "198.19.128.2", verify: func() error { return nil }, call: func(_ context.Context, name string, _ ...any) error {
+			owner := &resolvedDNSOwner{index: 7, server: "100.126.128.2", verify: func() error { return nil }, call: func(_ context.Context, name string, _ ...any) error {
 				calls = append(calls, name)
 				if name == method {
 					return errors.Join(dbus.ErrClosed, errResolvedOutcomeUnknown)
@@ -127,7 +127,7 @@ func TestResolvedDNSOwnerUnsentRequestDoesNotRequireRollback(t *testing.T) {
 	for _, method := range []string{"SetLinkDefaultRoute", "SetLinkDNS", "SetLinkDomains"} {
 		t.Run(method, func(t *testing.T) {
 			var calls []string
-			owner := &resolvedDNSOwner{index: 7, server: "198.19.128.2", verify: func() error { return nil }, call: func(_ context.Context, name string, _ ...any) error {
+			owner := &resolvedDNSOwner{index: 7, server: "100.126.128.2", verify: func() error { return nil }, call: func(_ context.Context, name string, _ ...any) error {
 				calls = append(calls, name)
 				if name == method {
 					return errors.Join(context.Canceled, errResolvedNotSent)
@@ -221,7 +221,7 @@ func TestResolvedPrivateBus(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer client.Close()
-	owner := &resolvedDNSOwner{index: 7, server: "198.19.128.2", ref: linuxTestSpec(), call: client.Call, verify: func() error { return nil }}
+	owner := &resolvedDNSOwner{index: 7, server: "100.126.128.2", ref: linuxTestSpec(), call: client.Call, verify: func() error { return nil }}
 	if err = owner.Apply(context.Background(), []string{"example.invalid"}); err != nil {
 		t.Fatal(err)
 	}

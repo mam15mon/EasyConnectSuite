@@ -27,9 +27,9 @@ function Get-NetAdapter {
   }
 }
 function Get-NetIPAddress {
-  [pscustomobject]@{ IPAddress = '198.19.128.1'; InterfaceIndex = 43; AddressFamily = 'IPv4' }
+  [pscustomobject]@{ IPAddress = '100.126.128.1'; InterfaceIndex = 43; AddressFamily = 'IPv4' }
   if ($p.scenario -eq 'no-address') { return }
-  $address = '198.19.128.1'
+  $address = '100.126.128.1'
   if ($p.scenario -eq 'wrong-address') { $address = '192.0.2.1' }
   [pscustomobject]@{ IPAddress = $address; InterfaceIndex = 42; AddressFamily = 'IPv4' }
 }
@@ -78,7 +78,7 @@ func TestStaleTUNCleanupScopeAndProbe(t *testing.T) {
 		{"failure", false, true, 0, 0, 0, true},
 	} {
 		t.Run(test.name+map[bool]string{true: "-probe", false: "-cleanup"}[test.probe], func(t *testing.T) {
-			payload, _ := json.Marshal(map[string]any{"action": "cleanup", "probe": test.probe, "scenario": test.name, "tag": nrptTag, "name": tunName, "address": "198.19.128.1"})
+			payload, _ := json.Marshal(map[string]any{"action": "cleanup", "probe": test.probe, "scenario": test.name, "tag": nrptTag, "name": tunName, "address": "100.126.128.1"})
 			script := cleanupCmdletMocks + "\n$result = & {\n" + networkScript + "\n} | ConvertFrom-Json\n" + `
 $result | Add-Member -NotePropertyName dnsRemoved -NotePropertyValue $script:dnsRemoved
 $result | Add-Member -NotePropertyName routes -NotePropertyValue $script:routeRemoved
@@ -123,10 +123,10 @@ function Get-NetAdapter {
  [pscustomobject]@{ Name='another VPN'; InterfaceIndex=45 }
 }
 function Get-NetIPAddress {
- [pscustomobject]@{ InterfaceIndex=42; AddressFamily='IPv4'; IPAddress='198.19.128.1' }
- [pscustomobject]@{ InterfaceIndex=43; AddressFamily='IPv4'; IPAddress='198.19.128.5' }
+ [pscustomobject]@{ InterfaceIndex=42; AddressFamily='IPv4'; IPAddress='100.126.128.1' }
+ [pscustomobject]@{ InterfaceIndex=43; AddressFamily='IPv4'; IPAddress='100.126.128.5' }
  [pscustomobject]@{ InterfaceIndex=44; AddressFamily='IPv4'; IPAddress='192.0.2.1' }
- [pscustomobject]@{ InterfaceIndex=45; AddressFamily='IPv4'; IPAddress='198.19.128.9' }
+ [pscustomobject]@{ InterfaceIndex=45; AddressFamily='IPv4'; IPAddress='100.126.128.9' }
 }
 function Get-NetRoute {
  param($InterfaceIndex,$AddressFamily,$PolicyStore)
@@ -144,7 +144,7 @@ function Remove-NetRoute {
 function Clear-DnsClientCache {}
 `
 	for _, probe := range []bool{true, false} {
-		payload, _ := json.Marshal(map[string]any{"action": "cleanup", "probe": probe, "tag": nrptTag, "name": tunName, "address": "198.19.128.1"})
+		payload, _ := json.Marshal(map[string]any{"action": "cleanup", "probe": probe, "tag": nrptTag, "name": tunName, "address": "100.126.128.1"})
 		script := mocks + "\n$result = & {\n" + networkScript + "\n} | ConvertFrom-Json\n" + `
 $result | Add-Member -NotePropertyName dnsRemoved -NotePropertyValue $script:dnsRemoved
 $result | Add-Member -NotePropertyName routesRemoved -NotePropertyValue $script:routesRemoved

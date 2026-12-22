@@ -21,7 +21,7 @@ import (
 )
 
 const tunName = "EasyConnect Suite"
-const tunPrefix = "198.19.128.1/30"
+const tunPrefix = "100.126.128.1/30"
 const nrptTag = "EasyConnectSuite resource TUN"
 
 // sing-tun already embeds Wintun. The ingress converts TCP/UDP flows into
@@ -143,7 +143,7 @@ try {
         if ($adapter.Name -match '^EasyConnect Suite #([0-9]+)$') {
           $slot = [int]$Matches[1]
           if ($slot -lt 1 -or $slot -gt 63) { continue }
-          $expected = '198.19.128.' + ($slot * 4 + 1)
+          $expected = '100.126.128.' + ($slot * 4 + 1)
         }
         if (@($addresses | Where-Object { $_.IPAddress -eq $expected }).Count -gt 0) {
           Get-NetRoute -InterfaceIndex $adapter.InterfaceIndex -AddressFamily IPv4 -PolicyStore ActiveStore |

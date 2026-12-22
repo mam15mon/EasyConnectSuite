@@ -10,7 +10,7 @@ import (
 
 func TestDarwinDNSManagesOnlyOwnedResolvers(t *testing.T) {
 	dir := t.TempDir()
-	r := &darwinRoutes{dns: "198.19.128.2", resolverDir: dir}
+	r := &darwinRoutes{dns: "100.126.128.2", resolverDir: dir}
 	other := filepath.Join(dir, "other.example")
 	if err := os.WriteFile(other, []byte("nameserver 192.0.2.1\n"), 0644); err != nil {
 		t.Fatal(err)
@@ -20,7 +20,7 @@ func TestDarwinDNSManagesOnlyOwnedResolvers(t *testing.T) {
 	}
 	path := filepath.Join(dir, "corp.example")
 	data, err := os.ReadFile(path)
-	if err != nil || !strings.HasPrefix(string(data), "nameserver 198.19.128.2\n# EasyConnectSuite TUN pid=") {
+	if err != nil || !strings.HasPrefix(string(data), "nameserver 100.126.128.2\n# EasyConnectSuite TUN pid=") {
 		t.Fatalf("resolver = %q %v", data, err)
 	}
 	if err := r.setDNS([]string{"other.example"}); err == nil {
@@ -47,7 +47,7 @@ func TestDarwinDNSManagesOnlyOwnedResolvers(t *testing.T) {
 func TestDarwinStaleResolverCleanupPreservesLiveAndUnownedFiles(t *testing.T) {
 	dir := t.TempDir()
 	marker := func(pid int) []byte {
-		return []byte(fmt.Sprintf("nameserver 198.19.128.2\n# EasyConnectSuite TUN pid=%d token=%s\n", pid, strings.Repeat("a", 48)))
+		return []byte(fmt.Sprintf("nameserver 100.126.128.2\n# EasyConnectSuite TUN pid=%d token=%s\n", pid, strings.Repeat("a", 48)))
 	}
 	for name, data := range map[string][]byte{"stale.example": marker(101), "live.example": marker(202), "foreign.example": []byte("nameserver 192.0.2.1\n")} {
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0644); err != nil {
@@ -77,7 +77,7 @@ func TestDarwinStaleResolverCleanupPreservesLiveAndUnownedFiles(t *testing.T) {
 func TestDarwinStaleResolverRejectsMalformedMarker(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "corp.example")
-	if err := os.WriteFile(path, []byte("nameserver 198.19.128.2\n# EasyConnectSuite TUN pid=123 token=invalid\n"), 0644); err != nil {
+	if err := os.WriteFile(path, []byte("nameserver 100.126.128.2\n# EasyConnectSuite TUN pid=123 token=invalid\n"), 0644); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := cleanupDarwinResolvers(dir, false, false, func(int) (bool, error) { return false, nil }); err == nil {
@@ -90,7 +90,7 @@ func TestDarwinStaleResolverRejectsMalformedMarker(t *testing.T) {
 
 func TestDarwinDNSRefusesChangedResolverCleanup(t *testing.T) {
 	dir := t.TempDir()
-	r := &darwinRoutes{dns: "198.19.128.2", resolverDir: dir}
+	r := &darwinRoutes{dns: "100.126.128.2", resolverDir: dir}
 	if err := r.setDNS([]string{"corp.example"}); err != nil {
 		t.Fatal(err)
 	}
@@ -107,7 +107,7 @@ func TestDarwinDNSRefusesChangedResolverCleanup(t *testing.T) {
 }
 
 func TestDarwinDNSRejectsUnsafeNamespace(t *testing.T) {
-	r := &darwinRoutes{dns: "198.19.128.2", resolverDir: t.TempDir()}
+	r := &darwinRoutes{dns: "100.126.128.2", resolverDir: t.TempDir()}
 	for _, value := range []string{"../escape", ".", "..", "192.0.2.1"} {
 		if err := r.setDNS([]string{value}); err == nil {
 			t.Fatalf("accepted %q", value)
